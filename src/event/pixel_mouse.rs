@@ -5,6 +5,7 @@
 //! position.
 
 /// A window as `(columns, rows, width_px, height_px)`.
+#[cfg(unix)]
 pub(crate) type Window = (u16, u16, u16, u16);
 
 /// Records whether mouse reports are in pixels.
