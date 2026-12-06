@@ -130,4 +130,10 @@ pub(crate) enum InternalEvent {
     /// is `None` when the terminal doesn't know the capability.
     #[cfg(unix)]
     TermcapResponse { name: String, value: Option<String> },
+    /// DCS `ESC P Ps $ r Pt ESC \\` response to a DECRQSS query (`ESC P $ q Pt ESC \\`).
+    ///
+    /// Holds `Pt`, the setting followed by the selector it answers, or `None` when the
+    /// terminal reports the request as invalid.
+    #[cfg(unix)]
+    SettingReport(Option<String>),
 }
