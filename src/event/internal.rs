@@ -125,4 +125,9 @@ pub(crate) enum InternalEvent {
     /// A DECRPM report (`ESC [ ? mode ; status $ y`) answering a DECRQM query.
     #[cfg(unix)]
     DecModeReport(u16, crate::terminal::DecModeStatus),
+    /// DCS `ESC P 1 + r <name>=<value> ESC \` (or `ESC P 0 + r <name> ESC \`)
+    /// response to an XTGETTCAP query. Name and value are hex-decoded; the value
+    /// is `None` when the terminal doesn't know the capability.
+    #[cfg(unix)]
+    TermcapResponse { name: String, value: Option<String> },
 }
